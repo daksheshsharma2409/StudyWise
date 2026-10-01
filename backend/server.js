@@ -6,6 +6,7 @@ import resourceRoutes from "./routes/resources.js";
 import subjectRoutes from "./routes/subjects.js";
 import userRoutes from "./routes/users.js";
 import cors from "cors";
+import { prisma } from "./db.js";
 
 dotenv.config();
 
@@ -24,8 +25,14 @@ app.use("/api/subjects", subjectRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 
-app.get("/health", (req, res) => {
-    res.status(200).json({ status: "ok" });
+app.get("/health", async (req, res) => {
+    try {
+        await prisma.$queryRaw`SELECT 1`;
+        res.status(200).json({ status: "ok", database: "connected" });
+    } catch (err) {
+        console.error("Health check DB failure:", err);
+        res.status(503).json({ status: "degraded", database: "unreachable" });
+    }
 });
 
 const PORT = process.env.PORT || 8000;
