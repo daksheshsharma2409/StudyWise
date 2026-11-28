@@ -159,9 +159,9 @@ This file. Created to provide a durable record of project changes across all fut
 
 | Commit | Message | Files |
 | --- | --- | --- |
-| *(see git log after commit)* | `docs(readme): rewrite to accurately reflect implemented features, stack, and schema` | `README.md` |
-| *(see git log after commit)* | `docs(agents): establish repository-wide AI agent operating instructions` | `AGENTS.md` |
-| *(see git log after commit)* | `docs(project): add implementation history log` | `docs/implementation-log.md` |
+| `acdc740` | `docs(readme): rewrite to accurately reflect implemented features, stack, and schema` | `README.md` |
+| `321f891` | `docs(agents): establish repository-wide AI agent operating instructions` | `AGENTS.md` |
+| `6be1fc6` | `docs(project): add implementation history log` | `docs/implementation-log.md` |
 
 ---
 
