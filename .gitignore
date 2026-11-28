@@ -61,3 +61,5 @@ pnpm-debug.log*
 coverage/
 .turbo/
 backend/uploads/
+# Local AI agent instructions (not committed)
+AGENTS.md
